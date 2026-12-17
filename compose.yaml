@@ -1,0 +1,23 @@
+services:
+  splice:
+    build: .
+    restart: unless-stopped
+    environment:
+      BASE_URL: https://${DOMAIN:?set DOMAIN}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?set client ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?set secret}
+      OWNER_EMAIL: ${OWNER_EMAIL:?set email}
+    volumes:
+      - data:/home/splice
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+volumes:
+  data:
+  certs:

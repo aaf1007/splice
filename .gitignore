@@ -1,0 +1,10 @@
+.env
+.venv
+*.db*
+__pycache__
+
+.DS_Store
+*.sqlite*
+*.pem
+.env.*
+!.env.example
