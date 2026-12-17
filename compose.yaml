@@ -7,6 +7,11 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?set client ID}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?set secret}
       OWNER_EMAIL: ${OWNER_EMAIL:?set email}
+      SPLICE_API_URL: ${SPLICE_API_URL:-}
+      SPLICE_API_KEY: ${SPLICE_API_KEY:-}
+      SPLICE_JUDGE_MODEL: ${SPLICE_JUDGE_MODEL:-}
+      SPLICE_EXTRACT_MODEL: ${SPLICE_EXTRACT_MODEL:-}
+      SPLICE_AUTO_APPROVE: ${SPLICE_AUTO_APPROVE:-0}
     volumes:
       - data:/home/splice
   https:

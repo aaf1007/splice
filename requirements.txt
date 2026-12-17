@@ -1,2 +1,3 @@
 fastmcp==4.2.10
 socksio==1.0.0
+httpx2==2.18.1
